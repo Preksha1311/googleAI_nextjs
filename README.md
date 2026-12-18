@@ -12,7 +12,7 @@ Day-1 MVP storefront built with **Next.js (App Router, TypeScript, Tailwind CSS)
 ```env
 NEXT_PUBLIC_SITE_URL=https://marvelous-darkorchid-hippopotamus-97.hostingersite.com
 NEXT_PUBLIC_CMS_URL=https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms
-NEXT_PUBLIC_WHATSAPP_NUMBER=919610844446
+NEXT_PUBLIC_WHATSAPP_NUMBER=
 ```
 
 ## Local Development
