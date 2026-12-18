@@ -36,17 +36,17 @@ export function BentoGridItem({
   return (
     <div
       className={cn(
-        "group/bento flex flex-col justify-between space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md",
+        "group/bento flex flex-col justify-between space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md",
         className
       )}
     >
       {header}
       <div className="transition duration-200">
         {icon && <div className="mb-3">{icon}</div>}
-        <div className="font-display text-2xl font-semibold text-[var(--color-text)]">
+        <div className="font-display text-2xl font-semibold text-foreground">
           {title}
         </div>
-        <div className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
+        <div className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {description}
         </div>
       </div>

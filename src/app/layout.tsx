@@ -1,8 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BoardDrawer } from "@/components/BoardDrawer";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F9F5EC" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: {
@@ -22,12 +31,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="flex min-h-screen flex-col bg-[var(--color-base)] text-[var(--color-text)] antialiased">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <BoardDrawer />
+    <html lang="en" suppressHydrationWarning>
+      <body className="flex min-h-screen flex-col bg-background text-foreground antialiased">
+        <ThemeProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <BoardDrawer />
+          <FloatingWhatsAppButton />
+        </ThemeProvider>
       </body>
     </html>
   );

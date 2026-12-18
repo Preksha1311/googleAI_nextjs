@@ -3,18 +3,54 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ClipboardList, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ClipboardList,
+  Menu,
+  MessageCircle,
+} from "lucide-react";
 import { useBoardStore } from "@/store/board";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import {
+  INSTAGRAM_URL,
+  buildGeneralWhatsAppUrl,
+} from "@/lib/whatsapp";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home", externalTab: false },
-  { href: "/category", label: "Category", externalTab: false },
   { href: "/products", label: "Products", externalTab: false },
+  { href: "/collections", label: "Collections", externalTab: false },
   { href: "/projects", label: "Projects", externalTab: true },
   { href: "/stories", label: "Stories", externalTab: false },
 ];
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -35,22 +71,29 @@ export function SiteHeader() {
     ? items.reduce((sum, item) => sum + item.quantity, 0)
     : 0;
 
+  const whatsappHref = buildGeneralWhatsAppUrl();
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-base)]">
-      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-[#C9C1B0] bg-[#FFFDF9] dark:border-[#3A3A3A] dark:bg-[#181818]">
+      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2 text-[var(--color-text)]"
+          className="flex min-h-[40px] min-w-0 shrink-0 items-center gap-2 text-foreground"
         >
-          <img src="/logo-mark.svg" alt="" className="h-8 w-8 shrink-0" />
-          <span className="whitespace-nowrap font-display text-lg font-bold tracking-tight sm:text-2xl">
+          <img
+            src="/logo-mark.svg"
+            alt=""
+            className="h-8 w-8 shrink-0 rounded-lg border border-border"
+          />
+          <span className="whitespace-nowrap font-display text-lg font-bold tracking-tight text-foreground sm:text-2xl">
             Parashar Lighting
           </span>
         </Link>
 
+        {/* Desktop navigation */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-5 lg:flex"
+          className="hidden items-center gap-4 lg:flex xl:gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const active =
@@ -66,14 +109,13 @@ export function SiteHeader() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors hover:text-[var(--color-primary)]",
-                    active
-                      ? "text-[var(--color-primary)] underline decoration-2 underline-offset-8"
-                      : "text-[var(--color-text)]"
+                    "inline-flex min-h-[40px] items-center gap-1 whitespace-nowrap rounded-md px-1 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground",
+                    active &&
+                      "font-semibold underline decoration-2 underline-offset-8"
                   )}
                 >
                   {item.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[var(--color-muted)]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
                 </a>
               );
             }
@@ -83,10 +125,9 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "whitespace-nowrap text-sm font-medium transition-colors hover:text-[var(--color-primary)]",
-                  active
-                    ? "text-[var(--color-primary)] underline decoration-2 underline-offset-8"
-                    : "text-[var(--color-text)]"
+                  "inline-flex min-h-[40px] items-center whitespace-nowrap rounded-md px-1 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground",
+                  active &&
+                    "font-semibold underline decoration-2 underline-offset-8"
                 )}
               >
                 {item.label}
@@ -95,100 +136,193 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={openBoard}
-            aria-label={`Open Inquiry Board (${totalCount} items)`}
-            className="relative min-h-[44px] gap-2 rounded-full border-[var(--color-border)] bg-[var(--color-card)] px-3.5 sm:px-4"
-          >
-            <ClipboardList className="h-4 w-4 text-[var(--color-primary)]" />
-            <span className="whitespace-nowrap text-sm font-semibold">
-              Board
-            </span>
-            <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[var(--color-primary)] px-1.5 text-xs font-bold text-white">
-              {totalCount}
-            </span>
-          </Button>
+        {/* ThemeToggle + Board trigger + Mobile Sheet trigger */}
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle />
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text)] lg:hidden"
+            onClick={openBoard}
+            aria-label={`Open Inquiry Board (${totalCount} items)`}
+            className="relative inline-flex h-10 min-w-[40px] items-center gap-1.5 rounded-full border border-input bg-card px-3 text-foreground transition-colors hover:bg-muted active:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-2 sm:px-3.5"
           >
-            {mobileOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
+            <ClipboardList className="h-4 w-4 shrink-0 text-foreground" />
+            <span className="hidden whitespace-nowrap text-sm font-semibold text-foreground sm:inline">
+              Board
+            </span>
+            <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground">
+              {totalCount}
+            </span>
           </button>
-        </div>
-      </div>
 
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile"
-          className="border-t border-[var(--color-border)] bg-[var(--color-base)] px-4 py-4 lg:hidden"
-        >
-          <ul className="flex flex-col gap-1.5">
-            {NAV_ITEMS.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-input bg-card text-foreground transition-colors hover:bg-muted active:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              >
+                <Menu className="h-5 w-5 text-foreground" />
+              </button>
+            </SheetTrigger>
+            <SheetContent
+              side="left"
+              className="flex w-[310px] max-w-[88vw] flex-col bg-card p-0 text-foreground"
+            >
+              <SheetHeader className="border-b border-border bg-card">
+                <SheetTitle className="flex items-center gap-2 text-foreground">
+                  <img
+                    src="/logo-mark.svg"
+                    alt=""
+                    className="h-7 w-7 rounded-md border border-border"
+                  />
+                  Parashar Lighting
+                </SheetTitle>
+                <SheetDescription className="text-muted-foreground">
+                  Explore lighting collections, products, projects, and stories.
+                </SheetDescription>
+              </SheetHeader>
 
-              if (item.externalTab) {
-                return (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+              <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-3">
+                <ul className="divide-y divide-border">
+                  {NAV_ITEMS.map((item) => {
+                    const active =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : pathname.startsWith(item.href);
+
+                    if (item.externalTab) {
+                      return (
+                        <li key={item.href} className="py-1">
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMobileOpen(false)}
+                            className={cn(
+                              "flex min-h-[44px] items-center justify-between rounded-lg px-3.5 text-base font-medium text-foreground transition-colors",
+                              active
+                                ? "border-l-4 border-primary bg-secondary font-semibold"
+                                : "hover:bg-muted"
+                            )}
+                          >
+                            <span>{item.label}</span>
+                            <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                          </a>
+                        </li>
+                      );
+                    }
+
+                    return (
+                      <li key={item.href} className="py-1">
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={cn(
+                            "flex min-h-[44px] items-center rounded-lg px-3.5 text-base font-medium text-foreground transition-colors",
+                            active
+                              ? "border-l-4 border-primary bg-secondary font-semibold"
+                              : "hover:bg-muted"
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+
+                  <li className="py-1">
+                    <Link
+                      href="/board"
+                      onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "flex min-h-[44px] items-center justify-between rounded-lg px-3 text-base font-medium",
-                        active
-                          ? "bg-[var(--color-surface)] font-semibold text-[var(--color-primary)]"
-                          : "text-[var(--color-text)] hover:bg-[var(--color-surface)]"
+                        "flex min-h-[44px] items-center justify-between rounded-lg px-3.5 text-base font-medium text-foreground transition-colors",
+                        pathname.startsWith("/board")
+                          ? "border-l-4 border-primary bg-secondary font-semibold"
+                          : "hover:bg-muted"
                       )}
                     >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-4 w-4 text-[var(--color-muted)]" />
-                    </a>
+                      <span className="flex items-center gap-2">
+                        <ClipboardList className="h-4 w-4 text-foreground" />
+                        Inquiry Board
+                      </span>
+                      <span className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-full bg-primary px-2 text-xs font-bold text-primary-foreground">
+                        {totalCount}
+                      </span>
+                    </Link>
                   </li>
-                );
-              }
+                </ul>
 
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium",
-                      active
-                        ? "bg-[var(--color-surface)] font-semibold text-[var(--color-primary)]"
-                        : "text-[var(--color-text)] hover:bg-[var(--color-surface)]"
-                    )}
+                {/* Secondary studio links in mobile drawer */}
+                <div className="mt-4 border-t border-border pt-3">
+                  <p className="mb-1.5 px-3.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    Studio
+                  </p>
+                  <ul className="space-y-1">
+                    <li>
+                      <Link
+                        href="/about-us"
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          "flex min-h-[42px] items-center rounded-lg px-3.5 text-sm font-medium text-foreground transition-colors",
+                          pathname.startsWith("/about-us")
+                            ? "border-l-4 border-primary bg-secondary font-semibold"
+                            : "hover:bg-muted"
+                        )}
+                      >
+                        About Us
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/contact-us"
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          "flex min-h-[42px] items-center rounded-lg px-3.5 text-sm font-medium text-foreground transition-colors",
+                          pathname.startsWith("/contact-us")
+                            ? "border-l-4 border-primary bg-secondary font-semibold"
+                            : "hover:bg-muted"
+                        )}
+                      >
+                        Contact Us
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </nav>
+
+              {/* Compact WhatsApp & Instagram links at drawer bottom */}
+              <div className="border-t border-border bg-muted/60 p-4">
+                <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Connect
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--whatsapp)] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--whatsapp-hover)] active:bg-[var(--whatsapp-hover)]"
                   >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-            <li>
-              <Link
-                href="/board"
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[var(--color-text)] hover:bg-[var(--color-surface)]"
-              >
-                Inquiry Board ({totalCount})
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      )}
+                    <MessageCircle className="h-4 w-4 shrink-0" />
+                    WhatsApp
+                  </a>
+                  {INSTAGRAM_URL && (
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border border-input bg-card px-3.5 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted active:bg-accent"
+                    >
+                      <InstagramIcon className="h-4 w-4 shrink-0" />
+                      Instagram
+                    </a>
+                  )}
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
     </header>
   );
 }

@@ -13,7 +13,7 @@ interface CardSpotlightProps extends React.HTMLAttributes<HTMLDivElement> {
 export function CardSpotlight({
   children,
   radius = 320,
-  color = "rgba(232, 185, 104, 0.18)",
+  color = "rgba(160, 152, 138, 0.14)",
   className,
   ...props
 }: CardSpotlightProps) {
@@ -30,7 +30,7 @@ export function CardSpotlight({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] transition-shadow duration-300 hover:shadow-xl",
+        "group relative overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-300 hover:shadow-lg",
         className
       )}
       onMouseMove={handleMouseMove}

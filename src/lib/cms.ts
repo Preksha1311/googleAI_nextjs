@@ -9,6 +9,7 @@ export const CMS_URL =
   `${SITE_URL}/cms`;
 
 export const STORE_API_URL = `${CMS_URL}/wp-json/wc/store/v1`;
+export const WC_V3_API_URL = `${CMS_URL}/wp-json/wc/v3`;
 export const WP_API_URL = `${CMS_URL}/wp-json/wp/v2`;
 export const WHATSAPP_NUMBER =
   (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919610844446").replace(/\D/g, "");
@@ -48,9 +49,11 @@ export interface ProductAttributeTerm {
 export interface ProductAttribute {
   id: number;
   name: string;
-  taxonomy: string;
-  has_variations: boolean;
-  terms: ProductAttributeTerm[];
+  slug?: string;
+  taxonomy?: string;
+  has_variations?: boolean;
+  terms?: ProductAttributeTerm[];
+  options?: string[];
 }
 
 export interface ProductVariationRef {
@@ -109,16 +112,28 @@ export interface StoreProduct {
   formatted_dimensions?: string;
 }
 
-export interface FilterOption {
-  slug: string;
+export interface CategoryTreeNode {
+  id: number;
   name: string;
+  slug: string;
+  parent: number;
+  count: number;
+  children: CategoryTreeNode[];
+  descendantSlugs: string[];
+}
+
+export interface AttributeFilterOption {
+  id: number;
+  name: string;
+  slug: string;
   count: number;
 }
 
-export interface ThreeWayFilterConfig {
-  spatial: { options: FilterOption[]; source: "attribute" | "fallback" };
-  fixture: { options: FilterOption[]; source: "attribute" | "fallback" };
-  style: { options: FilterOption[]; source: "attribute" | "fallback" };
+export interface ProductFilterConfig {
+  source: "wc/v3" | "wc/store/v1";
+  categories: CategoryTreeNode[];
+  materials: AttributeFilterOption[];
+  finishes: AttributeFilterOption[];
 }
 
 export interface BlogPost {
@@ -187,6 +202,9 @@ function normalizeProduct(raw: StoreProduct): StoreProduct {
         ...t,
         name: decodeHTML(t.name || ""),
       })),
+      options: Array.isArray(a.options)
+        ? a.options.map((opt) => decodeHTML(String(opt)))
+        : undefined,
     })),
     images: (raw.images || []).map((img) => ({
       ...img,
@@ -352,123 +370,344 @@ export async function getProductVariations(
   return detailed;
 }
 
-/**
- * Extracts filter tokens for a product across the 3 groups:
- * - spatial -> pa_spatial (fallback: tags/categories matching space keywords)
- * - fixture -> pa_fixture (fallback: WooCommerce product categories)
- * - style   -> pa_style-theme (fallback: WooCommerce product tags)
- */
-export function getProductFilterSlugs(
-  product: StoreProduct,
-  config: ThreeWayFilterConfig
-): { spatial: string[]; fixture: string[]; style: string[] } {
-  const attrTerms = (taxonomy: string) =>
-    (product.attributes || [])
-      .filter((a) => a.taxonomy?.toLowerCase() === taxonomy)
-      .flatMap((a) => a.terms.map((t) => t.slug));
-
-  const spatialAttr = attrTerms("pa_spatial");
-  const fixtureAttr = attrTerms("pa_fixture");
-  const styleAttr = attrTerms("pa_style-theme");
-
-  const spatial =
-    config.spatial.source === "attribute"
-      ? spatialAttr
-      : [
-          ...product.categories.map((c) => c.slug),
-          ...product.tags.map((t) => t.slug),
-        ];
-
-  const fixture =
-    config.fixture.source === "attribute"
-      ? fixtureAttr
-      : product.categories.map((c) => c.slug);
-
-  const style =
-    config.style.source === "attribute"
-      ? styleAttr
-      : product.tags.map((t) => t.slug);
-
-  return { spatial, fixture, style };
+export function slugifyFilterValue(value: string): string {
+  return decodeHTML(value)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
-export function buildThreeWayFilters(
+function getWcV3AuthHeader(): string | null {
+  const key = (
+    process.env.WC_CONSUMER_KEY ||
+    process.env.WOOCOMMERCE_CONSUMER_KEY ||
+    ""
+  ).trim();
+  const secret = (
+    process.env.WC_CONSUMER_SECRET ||
+    process.env.WOOCOMMERCE_CONSUMER_SECRET ||
+    ""
+  ).trim();
+  if (!key || !secret) return null;
+  return `Basic ${Buffer.from(`${key}:${secret}`).toString("base64")}`;
+}
+
+async function fetchPaginatedWoo<T>(
+  baseUrl: string,
+  extraParams: Record<string, string> = {},
+  authHeader?: string | null
+): Promise<T[] | null> {
+  const all: T[] = [];
+  let page = 1;
+  let totalPages = 1;
+
+  while (page <= totalPages && page <= 20) {
+    const url = new URL(baseUrl);
+    url.searchParams.set("per_page", "100");
+    url.searchParams.set("page", String(page));
+    for (const [k, v] of Object.entries(extraParams)) {
+      url.searchParams.set(k, v);
+    }
+
+    const headers: Record<string, string> = { Accept: "application/json" };
+    if (authHeader) {
+      headers.Authorization = authHeader;
+    }
+
+    const res = await fetch(url.toString(), {
+      cache: "no-store",
+      headers,
+    });
+    if (!res.ok) return null;
+
+    const headerPages = Number(res.headers.get("X-WP-TotalPages") || "1");
+    if (Number.isFinite(headerPages) && headerPages > totalPages) {
+      totalPages = headerPages;
+    }
+
+    const rows = (await res.json()) as unknown;
+    if (!Array.isArray(rows)) return null;
+    all.push(...(rows as T[]));
+    if (rows.length < 100) break;
+    page += 1;
+  }
+
+  return all;
+}
+
+interface RawWooCategory {
+  id: number;
+  name: string;
+  slug: string;
+  parent: number;
+  count?: number;
+}
+
+interface RawWooAttribute {
+  id: number;
+  name: string;
+  slug?: string;
+  taxonomy?: string;
+}
+
+interface RawWooAttributeTerm {
+  id: number;
+  name: string;
+  slug: string;
+  count?: number;
+}
+
+function buildCategoryTree(rawCategories: RawWooCategory[]): CategoryTreeNode[] {
+  const cleaned = rawCategories
+    .filter((c) => c.slug && c.slug.toLowerCase() !== "uncategorized")
+    .map((c) => ({
+      id: c.id,
+      name: decodeHTML(c.name || ""),
+      slug: c.slug,
+      parent: Number(c.parent || 0),
+      count: Number(c.count || 0),
+    }));
+
+  const byParent = new Map<number, typeof cleaned>();
+  for (const cat of cleaned) {
+    const list = byParent.get(cat.parent) || [];
+    list.push(cat);
+    byParent.set(cat.parent, list);
+  }
+
+  const buildNode = (
+    cat: (typeof cleaned)[number],
+    visited: Set<number>
+  ): CategoryTreeNode => {
+    const nextVisited = new Set(visited);
+    nextVisited.add(cat.id);
+
+    const rawChildren = (byParent.get(cat.id) || [])
+      .filter((child) => !nextVisited.has(child.id))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    const children = rawChildren.map((child) => buildNode(child, nextVisited));
+    const descendantSet = new Set<string>([cat.slug.toLowerCase()]);
+    for (const child of children) {
+      for (const s of child.descendantSlugs) {
+        descendantSet.add(s);
+      }
+    }
+
+    return {
+      id: cat.id,
+      name: cat.name,
+      slug: cat.slug,
+      parent: cat.parent,
+      count: cat.count,
+      children,
+      descendantSlugs: Array.from(descendantSet),
+    };
+  };
+
+  const roots = (byParent.get(0) || []).sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
+  return roots.map((root) => buildNode(root, new Set<number>()));
+}
+
+function matchesTargetAttribute(
+  attr: { name?: string; slug?: string; taxonomy?: string },
+  target: "material" | "finish"
+): boolean {
+  const name = decodeHTML(attr.name || "").trim().toLowerCase();
+  const slug = (attr.slug || "").trim().toLowerCase();
+  const taxonomy = (attr.taxonomy || "").trim().toLowerCase();
+  return (
+    taxonomy === `pa_${target}` ||
+    taxonomy === target ||
+    slug === `pa_${target}` ||
+    slug === target ||
+    name === target
+  );
+}
+
+function collectLocalAttributeOptions(
+  products: StoreProduct[],
+  target: "material" | "finish"
+): AttributeFilterOption[] {
+  const map = new Map<string, AttributeFilterOption>();
+  let syntheticId = -1;
+
+  for (const product of products) {
+    const attrs = (product.attributes || []).filter((a) =>
+      matchesTargetAttribute(a, target)
+    );
+    const seenForProduct = new Set<string>();
+
+    for (const attr of attrs) {
+      // Store API v1 shape: terms: [{ id, name, slug }]
+      for (const term of attr.terms || []) {
+        const slug = (term.slug || slugifyFilterValue(term.name)).toLowerCase();
+        if (!slug || seenForProduct.has(slug)) continue;
+        seenForProduct.add(slug);
+        const prev = map.get(slug);
+        map.set(slug, {
+          id: term.id || prev?.id || syntheticId--,
+          name: decodeHTML(term.name || slug),
+          slug,
+          count: (prev?.count || 0) + 1,
+        });
+      }
+
+      // WooCommerce REST v3 shape: options: string[]
+      for (const option of attr.options || []) {
+        const label = decodeHTML(String(option || "")).trim();
+        const slug = slugifyFilterValue(label);
+        if (!label || !slug || seenForProduct.has(slug)) continue;
+        seenForProduct.add(slug);
+        const prev = map.get(slug);
+        map.set(slug, {
+          id: prev?.id || syntheticId--,
+          name: label,
+          slug,
+          count: (prev?.count || 0) + 1,
+        });
+      }
+    }
+  }
+
+  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * Extracts normalized attribute tokens (slugs) for a product for Material or Finish.
+ * Supports both Store API v1 (`terms: [{ id, name, slug }]`) and wc/v3 (`options: string[]`).
+ */
+export function extractProductAttributeSlugs(
+  product: StoreProduct,
+  target: "material" | "finish"
+): string[] {
+  const tokens = new Set<string>();
+  const attrs = (product.attributes || []).filter((a) =>
+    matchesTargetAttribute(a, target)
+  );
+
+  for (const attr of attrs) {
+    for (const term of attr.terms || []) {
+      if (term.slug) tokens.add(term.slug.toLowerCase());
+      if (term.name) {
+        const slugged = slugifyFilterValue(term.name);
+        if (slugged) tokens.add(slugged);
+      }
+    }
+    for (const opt of attr.options || []) {
+      const slugged = slugifyFilterValue(String(opt || ""));
+      if (slugged) tokens.add(slugged);
+    }
+  }
+
+  return Array.from(tokens);
+}
+
+/**
+ * Fetches live WooCommerce filter options:
+ * A. Category -> Subcategory (hierarchical tree)
+ * B. Material (pa_material / material global attribute terms, or product attribute fallback)
+ * C. Finish (pa_finish / finish global attribute terms, or product attribute fallback)
+ *
+ * Uses authenticated wc/v3 (hide_empty=false) if server-side keys exist,
+ * otherwise falls back cleanly to the public Store API v1.
+ */
+export async function getProductFilterConfig(
   products: StoreProduct[]
-): ThreeWayFilterConfig {
-  const collectTaxonomy = (taxonomy: string): FilterOption[] => {
-    const map = new Map<string, FilterOption>();
-    for (const p of products) {
-      const attrs = (p.attributes || []).filter(
-        (a) => a.taxonomy?.toLowerCase() === taxonomy
-      );
-      const seen = new Set<string>();
-      for (const a of attrs) {
-        for (const t of a.terms) {
-          if (seen.has(t.slug)) continue;
-          seen.add(t.slug);
-          const prev = map.get(t.slug);
-          map.set(t.slug, {
-            slug: t.slug,
-            name: t.name,
-            count: (prev?.count || 0) + 1,
-          });
+): Promise<ProductFilterConfig> {
+  const authHeader = getWcV3AuthHeader();
+  let source: "wc/v3" | "wc/store/v1" = "wc/store/v1";
+  let rawCategories: RawWooCategory[] | null = null;
+  let rawAttributes: RawWooAttribute[] | null = null;
+
+  if (authHeader) {
+    try {
+      const [v3Cats, v3Attrs] = await Promise.all([
+        fetchPaginatedWoo<RawWooCategory>(
+          `${WC_V3_API_URL}/products/categories`,
+          { hide_empty: "false" },
+          authHeader
+        ),
+        fetchPaginatedWoo<RawWooAttribute>(
+          `${WC_V3_API_URL}/products/attributes`,
+          {},
+          authHeader
+        ),
+      ]);
+      if (v3Cats !== null && v3Attrs !== null) {
+        source = "wc/v3";
+        rawCategories = v3Cats;
+        rawAttributes = v3Attrs;
+      }
+    } catch {
+      // Fall back to Store API v1 below
+    }
+  }
+
+  if (rawCategories === null || rawAttributes === null) {
+    source = "wc/store/v1";
+    try {
+      const [storeCats, storeAttrs] = await Promise.all([
+        fetchPaginatedWoo<RawWooCategory>(`${STORE_API_URL}/products/categories`),
+        fetchPaginatedWoo<RawWooAttribute>(`${STORE_API_URL}/products/attributes`),
+      ]);
+      rawCategories = storeCats || [];
+      rawAttributes = storeAttrs || [];
+    } catch {
+      rawCategories = [];
+      rawAttributes = [];
+    }
+  }
+
+  const fetchTermsForTarget = async (
+    target: "material" | "finish"
+  ): Promise<AttributeFilterOption[]> => {
+    const matchedAttr = (rawAttributes || []).find((a) =>
+      matchesTargetAttribute(a, target)
+    );
+
+    if (matchedAttr) {
+      try {
+        const termsUrl =
+          source === "wc/v3"
+            ? `${WC_V3_API_URL}/products/attributes/${matchedAttr.id}/terms`
+            : `${STORE_API_URL}/products/attributes/${matchedAttr.id}/terms`;
+        const rawTerms = await fetchPaginatedWoo<RawWooAttributeTerm>(
+          termsUrl,
+          source === "wc/v3" ? { hide_empty: "false" } : {},
+          source === "wc/v3" ? authHeader : null
+        );
+        if (rawTerms && rawTerms.length > 0) {
+          return rawTerms
+            .map((t) => ({
+              id: t.id,
+              name: decodeHTML(t.name || t.slug),
+              slug: t.slug.toLowerCase(),
+              count: Number(t.count || 0),
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name));
         }
+      } catch {
+        // Fall through to local attribute collection
       }
     }
-    return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+
+    return collectLocalAttributeOptions(products, target);
   };
 
-  const collectCategories = (): FilterOption[] => {
-    const map = new Map<string, FilterOption>();
-    for (const p of products) {
-      for (const c of p.categories || []) {
-        if (c.slug === "uncategorized") continue;
-        const prev = map.get(c.slug);
-        map.set(c.slug, {
-          slug: c.slug,
-          name: c.name,
-          count: (prev?.count || 0) + 1,
-        });
-      }
-    }
-    return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
-  };
-
-  const collectTags = (): FilterOption[] => {
-    const map = new Map<string, FilterOption>();
-    for (const p of products) {
-      for (const t of p.tags || []) {
-        const prev = map.get(t.slug);
-        map.set(t.slug, {
-          slug: t.slug,
-          name: t.name,
-          count: (prev?.count || 0) + 1,
-        });
-      }
-    }
-    return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
-  };
-
-  const spatialAttr = collectTaxonomy("pa_spatial");
-  const fixtureAttr = collectTaxonomy("pa_fixture");
-  const styleAttr = collectTaxonomy("pa_style-theme");
-
-  const fallbackCategories = collectCategories();
-  const fallbackTags = collectTags();
+  const [materials, finishes] = await Promise.all([
+    fetchTermsForTarget("material"),
+    fetchTermsForTarget("finish"),
+  ]);
 
   return {
-    spatial:
-      spatialAttr.length > 0
-        ? { options: spatialAttr, source: "attribute" }
-        : { options: fallbackCategories, source: "fallback" },
-    fixture:
-      fixtureAttr.length > 0
-        ? { options: fixtureAttr, source: "attribute" }
-        : { options: fallbackCategories, source: "fallback" },
-    style:
-      styleAttr.length > 0
-        ? { options: styleAttr, source: "attribute" }
-        : { options: fallbackTags, source: "fallback" },
+    source,
+    categories: buildCategoryTree(rawCategories || []),
+    materials,
+    finishes,
   };
 }
 
@@ -541,7 +780,6 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
 }
 
 export interface BoardInquiryItem {
-  type: "product" | "project";
   id: number;
   name: string;
   slug: string;
@@ -561,7 +799,6 @@ export function buildBoardWhatsAppUrl(items: BoardInquiryItem[]): string {
   ];
 
   items.forEach((item, index) => {
-    const kind = item.type === "project" ? "[Project Ref] " : "";
     const variant = item.variantLabel ? ` (${item.variantLabel})` : "";
     const sku = item.sku ? ` [SKU: ${item.sku}]` : "";
     const price = formatOptionalPrice(
@@ -571,7 +808,7 @@ export function buildBoardWhatsAppUrl(items: BoardInquiryItem[]): string {
     );
     const pricePart = price ? ` — ${price}` : "";
     lines.push(
-      `${index + 1}. ${kind}${item.name}${variant}${sku} × ${item.quantity}${pricePart}\n   ${item.productUrl}`
+      `${index + 1}. ${item.name}${variant}${sku} × ${item.quantity}${pricePart}\n   ${item.productUrl}`
     );
   });
 

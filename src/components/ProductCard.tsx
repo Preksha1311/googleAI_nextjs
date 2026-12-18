@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         href={`/products/${product.slug}`}
         className="group/card flex h-full flex-col"
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--color-surface)]">
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
           <img
             src={primaryImage}
             alt={primaryAlt}
@@ -30,7 +30,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
             <div className="absolute left-3 top-3">
               <Badge
                 variant="secondary"
-                className="border-[#DDD2C3] bg-[#FAF6F0] text-[#1E1813] shadow-sm"
+                className="border-border bg-background text-foreground shadow-sm"
               >
                 {categoryName}
               </Badge>
@@ -39,12 +39,12 @@ export function ProductCard({ product }: { product: StoreProduct }) {
         </div>
 
         <div className="flex flex-1 flex-col justify-between gap-2 p-5">
-          <h3 className="font-display text-2xl font-semibold leading-snug text-[var(--color-text)] transition-colors group-hover/card:text-[var(--color-primary)]">
+          <h3 className="font-display text-2xl font-semibold leading-snug text-foreground transition-colors group-hover/card:text-muted-foreground">
             {product.name}
           </h3>
 
           {priceText && (
-            <p className="text-base font-bold text-[var(--color-primary)]">
+            <p className="text-base font-bold text-foreground">
               {priceText}
             </p>
           )}

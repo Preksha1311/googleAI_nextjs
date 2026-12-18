@@ -55,24 +55,24 @@ export default async function ProductDetailPage({
     <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6">
       <nav
         aria-label="Breadcrumb"
-        className="mb-8 flex items-center gap-2 text-sm text-[var(--color-muted)]"
+        className="mb-8 flex items-center gap-2 text-sm text-muted-foreground"
       >
         <Link
           href="/products"
-          className="inline-flex items-center gap-1.5 font-medium text-[var(--color-primary)] hover:underline"
+          className="inline-flex items-center gap-1.5 font-medium text-foreground hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Products
         </Link>
         <span aria-hidden="true">/</span>
-        <span className="truncate text-[var(--color-text)]">{product.name}</span>
+        <span className="truncate text-foreground">{product.name}</span>
       </nav>
 
       <ProductDetailClient product={product} variations={variations} />
 
       {related.length > 0 && (
-        <section className="mt-16 border-t border-[var(--color-border)] pt-12">
-          <h2 className="mb-8 font-display text-3xl font-bold text-[var(--color-text)]">
+        <section className="mt-16 border-t border-border pt-12">
+          <h2 className="mb-8 font-display text-3xl font-bold text-foreground">
             More from Parashar Lighting
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

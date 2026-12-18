@@ -91,19 +91,19 @@ export function ClientLogoCarousel({
   return (
     <section
       aria-label="Hospitality and enterprise clients of Parashar Lighting"
-      className="border-b border-[var(--color-border)] bg-[var(--color-surface)]/70 py-14"
+      className="border-b border-border bg-muted/45 py-14"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               Trusted Hospitality &amp; Enterprise Partners
             </p>
-            <h2 className="mt-1 font-display text-3xl font-bold text-[var(--color-text)] sm:text-4xl">
+            <h2 className="mt-1 font-display text-3xl font-bold text-foreground sm:text-4xl">
               Illuminating Iconic Properties
             </h2>
           </div>
-          <p className="text-sm text-[var(--color-muted)]">
+          <p className="text-sm text-muted-foreground">
             Selected palaces, luxury hotels, and landmark venues we have crafted
             lighting for.
           </p>

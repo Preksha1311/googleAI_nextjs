@@ -4,20 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-colors active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:bg-[var(--color-primary-hover)] shadow-sm",
+          "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)] active:bg-[var(--primary-hover)] shadow-sm",
         secondary:
-          "bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] hover:bg-[#e7ddd0]",
+          "bg-secondary text-secondary-foreground border border-border hover:bg-accent active:bg-accent",
         outline:
-          "border border-[var(--color-border)] bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface)]",
+          "border border-input bg-card text-foreground hover:bg-muted active:bg-accent",
         ghost:
-          "bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface)]",
+          "bg-transparent text-foreground hover:bg-muted active:bg-accent",
         whatsapp:
-          "bg-[#1E6B47] text-white hover:bg-[#175538] shadow-sm",
+          "bg-[var(--whatsapp)] text-white hover:bg-[var(--whatsapp-hover)] active:bg-[var(--whatsapp-hover)] shadow-sm",
       },
       size: {
         default: "min-h-[48px] px-6 py-3",

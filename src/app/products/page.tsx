@@ -1,6 +1,10 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { buildThreeWayFilters, getAllProducts, type StoreProduct } from "@/lib/cms";
+import {
+  getAllProducts,
+  getProductFilterConfig,
+  type StoreProduct,
+} from "@/lib/cms";
 import { getCollectionByTagSlug } from "@/config/collections";
 import { ProductFilterGrid } from "@/components/ProductFilterGrid";
 
@@ -72,7 +76,7 @@ export default async function ProductsPage({
     searchParams,
     getAllProducts(),
   ]);
-  const filterConfig = buildThreeWayFilters(products);
+  const filterConfig = await getProductFilterConfig(products);
   const tagSlug = (resolved?.tag || "").trim();
   const collection = getCollectionByTagSlug(tagSlug);
   const fallbackTagName = tagSlug
@@ -92,20 +96,20 @@ export default async function ProductsPage({
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
       <div className="mb-8 space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-foreground">
           {eyebrow}
         </p>
-        <h1 className="font-display text-4xl font-bold text-[var(--color-text)] sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold text-foreground sm:text-5xl">
           {heading}
         </h1>
-        <p className="max-w-2xl text-base text-[var(--color-muted)]">
+        <p className="max-w-2xl text-base text-muted-foreground">
           {description}
         </p>
       </div>
 
       <Suspense
         fallback={
-          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-10 text-sm text-[var(--color-muted)]">
+          <div className="rounded-2xl border border-border bg-muted p-10 text-sm text-muted-foreground">
             Loading all products...
           </div>
         }

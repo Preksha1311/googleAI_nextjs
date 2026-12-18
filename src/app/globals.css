@@ -6,55 +6,103 @@
 @tailwind utilities;
 
 :root {
-  --color-base: #FAF6F0;
-  --color-text: #1E1813;
-  --color-surface: #F1EAE0;
-  --color-card: #FFFFFF;
-  --color-muted: #594D43;
-  --color-border: #DDD2C3;
-  --color-primary: #9A3B1E;
-  --color-primary-hover: #7D2E16;
-  --color-on-primary: #FFFFFF;
-  --color-accent-1: #E8B968;
-  --color-accent-dark: #7A5B14;
-  --color-dark: #1E1813;
-  --color-dark-surface: #2B221B;
-  --color-link: #9A3B1E;
-  --color-focus: #B84A24;
-  --color-focus-alt: #E8B968;
+  color-scheme: light;
+
+  /* Cream gallery light mode */
+  --background: #F9F5EC;
+  --foreground: #141414;
+  --card: #FFFDF9;
+  --card-foreground: #141414;
+  --popover: #FFFDF9;
+  --popover-foreground: #141414;
+  --muted: #EFE9DB;
+  --muted-foreground: #4A4A48;
+  --border: #D6CFC0;
+  --input: #C9C1B0;
+
+  --primary: #181818;
+  --primary-hover: #2C2C2A;
+  --primary-foreground: #FAF7F0;
+
+  --secondary: #EAE3D2;
+  --secondary-foreground: #141414;
+
+  --accent: #E5DDC9;
+  --accent-foreground: #141414;
+
+  --ring: #181818;
+
+  /* Footer & Header bands */
+  --footer-bg: #EFE9DB;
+  --footer-foreground: #141414;
+  --footer-muted: #4A4A48;
+  --header-bg: #FFFDF9;
+  --header-border: #C9C1B0;
+
+  /* TracingBeam adaptive stops */
+  --beam-track: #D6CFC0;
+  --beam-start: #C9C1B0;
+  --beam-mid: #4A4A48;
+  --beam-end: #181818;
+
+  /* WhatsApp WCAG AA CTA */
+  --whatsapp: #116B43;
+  --whatsapp-hover: #0D5635;
 
   --font-display: 'Cormorant Garamond Variable', Georgia, serif;
   --font-body: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
 
   --text-body: 1rem;
   --leading-body: 1.5rem;
-  --text-small: 0.875rem;
-  --leading-small: 1.25rem;
-  --text-h1: clamp(2.25rem, 5vw, 4rem);
-  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
-  --text-h3: 1.375rem;
-  --leading-display: 1.08;
-
-  --space-half: 4px;
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 32px;
-  --space-6: 48px;
-  --space-8: 64px;
-  --space-12: 96px;
-  --space-16: 128px;
-  --target-min: 48px;
-
   --radius-sm: 8px;
   --radius-card: 16px;
   --radius-lg: 24px;
-  --radius-pill: 999px;
-
-  --content-max: 1200px;
   --header-h: 72px;
-  --logo-h: 32px;
-  --text-logo: 1.25rem;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Neutral obsidian showroom dark mode */
+  --background: #121212;
+  --foreground: #F5F0E6;
+  --card: #1A1A1A;
+  --card-foreground: #F5F0E6;
+  --popover: #1E1E1E;
+  --popover-foreground: #F5F0E6;
+  --muted: #242424;
+  --muted-foreground: #C2BBB0;
+  --border: #323232;
+  --input: #3D3D3D;
+
+  --primary: #F5F0E6;
+  --primary-hover: #E5DEC9;
+  --primary-foreground: #121212;
+
+  --secondary: #262626;
+  --secondary-foreground: #F5F0E6;
+
+  --accent: #2B2B2B;
+  --accent-foreground: #F5F0E6;
+
+  --ring: #F5F0E6;
+
+  /* Footer & Header bands */
+  --footer-bg: #0D0D0D;
+  --footer-foreground: #F5F0E6;
+  --footer-muted: #C2BBB0;
+  --header-bg: #181818;
+  --header-border: #3A3A3A;
+
+  /* TracingBeam adaptive stops (soft champagne/cream glow) */
+  --beam-track: #323232;
+  --beam-start: #F5F0E6;
+  --beam-mid: #C2BBB0;
+  --beam-end: #3D3D3D;
+
+  /* WhatsApp WCAG AA CTA */
+  --whatsapp: #116B43;
+  --whatsapp-hover: #0D5635;
 }
 
 html {
@@ -62,8 +110,8 @@ html {
 }
 
 body {
-  background-color: var(--color-base);
-  color: var(--color-text);
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
@@ -75,12 +123,8 @@ h1, h2, h3, .font-display {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
-}
-
-.dark-section :focus-visible {
-  outline-color: var(--color-focus-alt);
 }
 
 @media (prefers-reduced-motion: reduce) {

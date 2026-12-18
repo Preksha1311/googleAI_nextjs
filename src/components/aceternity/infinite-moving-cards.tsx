@@ -71,17 +71,17 @@ export function InfiniteMovingCards({
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex w-[220px] shrink-0 items-center gap-3.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] px-5 py-4 shadow-sm"
+              className="flex w-[220px] shrink-0 items-center gap-3.5 rounded-2xl border border-border bg-card px-5 py-4 shadow-sm"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1E1813] font-display text-lg font-bold text-[#E8B968]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary font-display text-lg font-bold text-primary-foreground">
                 {item.monogram}
               </span>
               <div className="min-w-0">
-                <p className="truncate font-display text-lg font-semibold text-[var(--color-text)]">
+                <p className="truncate font-display text-lg font-semibold text-foreground">
                   {item.name}
                 </p>
                 {item.subtitle && (
-                  <p className="truncate text-xs text-[var(--color-muted)]">
+                  <p className="truncate text-xs text-muted-foreground">
                     {item.subtitle}
                   </p>
                 )}
@@ -96,7 +96,7 @@ export function InfiniteMovingCards({
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-muted)] transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-text)]"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-input bg-card px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           {paused ? (
             <>

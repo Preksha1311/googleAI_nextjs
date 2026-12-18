@@ -5,7 +5,6 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 export interface BoardItem {
   key: string;
-  type: "product" | "project";
   id: number;
   name: string;
   slug: string;
@@ -35,12 +34,8 @@ interface BoardState {
   setOpen: (open: boolean) => void;
 }
 
-export function makeBoardKey(
-  type: "product" | "project",
-  id: number,
-  variantId?: number
-): string {
-  return `${type}-${id}-${variantId ?? "default"}`;
+export function makeBoardKey(id: number, variantId?: number): string {
+  return `product-${id}-${variantId ?? "default"}`;
 }
 
 export const useBoardStore = create<BoardState>()(
@@ -51,7 +46,7 @@ export const useBoardStore = create<BoardState>()(
       addItem: (item, options) =>
         set((state) => {
           const qty = Math.max(1, Math.min(99, options?.quantity ?? 1));
-          const key = makeBoardKey(item.type, item.id, item.variantId);
+          const key = makeBoardKey(item.id, item.variantId);
           const openDrawer = options?.openDrawer ?? true;
           const existing = state.items.find((i) => i.key === key);
           if (existing) {

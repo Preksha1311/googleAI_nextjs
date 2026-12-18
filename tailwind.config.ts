@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: ["class"],
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,29 +10,35 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: "var(--color-base)",
-        ink: "var(--color-text)",
-        surface: "var(--color-surface)",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
+        },
+        popover: {
+          DEFAULT: "var(--popover)",
+          foreground: "var(--popover-foreground)",
+        },
         muted: {
-          DEFAULT: "var(--color-surface)",
-          foreground: "var(--color-muted)",
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
         },
         primary: {
-          DEFAULT: "var(--color-primary)",
-          foreground: "var(--color-on-primary)",
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        secondary: {
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
         },
         accent: {
-          DEFAULT: "var(--color-accent-1)",
-          foreground: "var(--color-text)",
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
         },
-        background: "var(--color-base)",
-        foreground: "var(--color-text)",
-        card: {
-          DEFAULT: "var(--color-card)",
-          foreground: "var(--color-text)",
-        },
-        border: "var(--color-border)",
-        ring: "var(--color-focus)",
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
       },
       fontFamily: {
         display: ["var(--font-display)"],
