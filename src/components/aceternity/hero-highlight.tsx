@@ -47,7 +47,7 @@ export function HeroHighlight({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100"
         style={{
-          background: useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(160, 152, 138, 0.14), transparent 80%)`,
+          background: useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(168, 175, 185, 0.14), transparent 80%)`,
         }}
       />
       <div className={cn("relative z-10 w-full", className)}>{children}</div>

@@ -45,7 +45,7 @@ export const FlipWords = ({
     return (
       <span
         className={cn(
-          "relative inline-block min-w-[9ch] rounded-lg border border-border bg-accent px-2.5 py-0.5 text-left text-accent-foreground",
+          "relative inline-block min-w-[9ch] rounded-lg border border-border border-b-2 border-b-ring/60 bg-accent px-2.5 py-0.5 text-left text-accent-foreground",
           className
         )}
       >
@@ -70,7 +70,7 @@ export const FlipWords = ({
           exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
           transition={{ duration: 0.35, ease: "easeOut" }}
           className={cn(
-            "relative z-10 inline-block w-fit rounded-lg border border-border bg-accent px-2.5 py-0.5 text-left text-accent-foreground",
+            "relative z-10 inline-block w-fit rounded-lg border border-border border-b-2 border-b-ring/60 bg-accent px-2.5 py-0.5 text-left text-accent-foreground",
             className
           )}
         >

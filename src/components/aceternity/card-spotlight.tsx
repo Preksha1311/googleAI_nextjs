@@ -13,7 +13,7 @@ interface CardSpotlightProps extends React.HTMLAttributes<HTMLDivElement> {
 export function CardSpotlight({
   children,
   radius = 320,
-  color = "rgba(160, 152, 138, 0.14)",
+  color = "rgba(168, 175, 185, 0.14)",
   className,
   ...props
 }: CardSpotlightProps) {

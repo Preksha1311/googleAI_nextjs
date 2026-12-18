@@ -120,11 +120,11 @@ export function MasonryBentoGrid({ items, className }: MasonryBentoGridProps) {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#121212]/85 via-[#121212]/45 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0F1012]/85 via-[#0F1012]/40 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                 {item.eyebrow && (
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#E5DDC9]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#CFD4DC]">
                     {item.eyebrow}
                   </p>
                 )}

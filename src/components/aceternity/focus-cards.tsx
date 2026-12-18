@@ -44,7 +44,7 @@ export function FocusCards({ cards }: { cards: FocusProjectCard[] }) {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/55 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-4 text-white">
               {card.location && (
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#E5DDC9]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#CFD4DC]">
                   {card.location}
                 </p>
               )}

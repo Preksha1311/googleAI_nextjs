@@ -23,6 +23,43 @@ export const ABOUT_CONFIG = {
   // Optional founding milestone — review before launch
   workshopMilestone: "[Update before launch — e.g., Crafting in Jaipur since YYYY]",
 
+  /**
+   * Editable Studio Values for the melting editorial statement on /about-us.
+   * Update words or captions anytime in this single array.
+   */
+  studioValues: [
+    {
+      number: "01",
+      word: "Craft",
+      caption:
+        "Brass, glass, stone, and inlay shaped and hand-finished inside our Jaipur workshop.",
+    },
+    {
+      number: "02",
+      word: "Proportion",
+      caption:
+        "Fixture diameter, tier count, and drop length tuned to the ceiling and room around it.",
+    },
+    {
+      number: "03",
+      word: "Atmosphere",
+      caption:
+        "Warmth, shade texture, and surface patina balanced for the space—not just a bright bulb.",
+    },
+    {
+      number: "04",
+      word: "Longevity",
+      caption:
+        "Made to hold up across heritage palaces, hospitality lobbies, and lived-in homes.",
+    },
+    {
+      number: "05",
+      word: "Continuity",
+      caption:
+        "Lighting, cloth shades, décor, and custom wooden furniture crafted under one roof.",
+    },
+  ],
+
   storyLead:
     "Rooted in Jaipur's living tradition of metalwork, glassblowing, and hand-finishing, our studio partners with architects, hoteliers, and interior designers to turn sketches into lasting architectural fixtures.",
   storyParagraphs: [

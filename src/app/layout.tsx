@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { getHeaderMenuData } from "@/lib/header-data";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -8,8 +9,8 @@ import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F9F5EC" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
+    { media: "(prefers-color-scheme: dark)", color: "#141517" },
+    { media: "(prefers-color-scheme: light)", color: "#F3F4F6" },
   ],
 };
 
@@ -25,16 +26,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headerMenuData = await getHeaderMenuData();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-background text-foreground antialiased">
         <ThemeProvider>
-          <SiteHeader />
+          <SiteHeader menuData={headerMenuData} />
           <main className="flex-1">{children}</main>
           <SiteFooter />
           <BoardDrawer />

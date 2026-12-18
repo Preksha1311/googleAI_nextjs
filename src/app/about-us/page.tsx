@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, MapPin, Sparkles } from "lucide-react";
 import { ABOUT_CONFIG } from "@/config/about";
 import { getAllProducts } from "@/lib/cms";
+import { ValuesStatementMelt } from "@/components/about/ValuesStatementMelt";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -112,6 +113,9 @@ export default async function AboutUsPage() {
           </div>
         </div>
       </section>
+
+      {/* 1b. Melting Studio Values Statement (About 13) */}
+      <ValuesStatementMelt values={ABOUT_CONFIG.studioValues} />
 
       {/* 2. Our Story (Split Layout) */}
       <section className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6">

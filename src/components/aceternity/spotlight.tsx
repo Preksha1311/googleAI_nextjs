@@ -8,7 +8,7 @@ interface SpotlightProps {
   fill?: string;
 }
 
-export function Spotlight({ className, fill = "#D6CFC0" }: SpotlightProps) {
+export function Spotlight({ className, fill = "#C8CDD6" }: SpotlightProps) {
   return (
     <svg
       className={cn(
