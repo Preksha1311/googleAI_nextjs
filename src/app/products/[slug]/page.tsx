@@ -26,7 +26,7 @@ export async function generateMetadata({
   }
   const summary =
     stripHtml(product.short_description || product.description || "") ||
-    `${product.name} from Parashar Handicrafts.`;
+    `${product.name} from Parashar Lighting.`;
   return {
     title: product.name,
     description: summary.slice(0, 155),
@@ -73,7 +73,7 @@ export default async function ProductDetailPage({
       {related.length > 0 && (
         <section className="mt-16 border-t border-[var(--color-border)] pt-12">
           <h2 className="mb-8 font-display text-3xl font-bold text-[var(--color-text)]">
-            More from Parashar Handicrafts
+            More from Parashar Lighting
           </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (

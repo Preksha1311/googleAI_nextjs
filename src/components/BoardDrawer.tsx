@@ -87,17 +87,33 @@ export function BoardDrawer() {
 
                 return (
                   <li key={item.key} className="flex gap-4 py-4">
-                    <Link
-                      href={href}
-                      onClick={() => setOpen(false)}
-                      className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]"
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="h-full w-full object-cover"
-                      />
-                    </Link>
+                    {item.type === "project" ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setOpen(false)}
+                        className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]"
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </a>
+                    ) : (
+                      <Link
+                        href={href}
+                        onClick={() => setOpen(false)}
+                        className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]"
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </Link>
+                    )}
 
                     <div className="flex flex-1 flex-col justify-between">
                       <div className="flex items-start justify-between gap-2">
@@ -112,13 +128,25 @@ export function BoardDrawer() {
                               </span>
                             )}
                           </div>
-                          <Link
-                            href={href}
-                            onClick={() => setOpen(false)}
-                            className="block font-display text-lg font-semibold leading-snug hover:text-[var(--color-primary)]"
-                          >
-                            {item.name}
-                          </Link>
+                          {item.type === "project" ? (
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setOpen(false)}
+                              className="block font-display text-lg font-semibold leading-snug hover:text-[var(--color-primary)]"
+                            >
+                              {item.name}
+                            </a>
+                          ) : (
+                            <Link
+                              href={href}
+                              onClick={() => setOpen(false)}
+                              className="block font-display text-lg font-semibold leading-snug hover:text-[var(--color-primary)]"
+                            >
+                              {item.name}
+                            </Link>
+                          )}
                           {item.variantLabel && (
                             <p className="text-xs text-[var(--color-muted)]">
                               {item.variantLabel}

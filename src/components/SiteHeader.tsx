@@ -44,7 +44,7 @@ export function SiteHeader() {
         >
           <img src="/logo-mark.svg" alt="" className="h-8 w-8 shrink-0" />
           <span className="whitespace-nowrap font-display text-lg font-bold tracking-tight sm:text-2xl">
-            Parashar Handicrafts
+            Parashar Lighting
           </span>
         </Link>
 

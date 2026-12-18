@@ -1,4 +1,4 @@
-# Parashar Handicrafts — Headless Storefront
+# Parashar Lighting — Headless Storefront
 
 Day-1 MVP storefront built with **Next.js (App Router, TypeScript, Tailwind CSS)**, **shadcn/ui**, **Aceternity UI**, and **Zustand** (`localStorage` cart), backed by headless **WordPress + WooCommerce** at `/cms`.
 

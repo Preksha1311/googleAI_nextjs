@@ -95,16 +95,31 @@ export default function BoardPage() {
                   key={item.key}
                   className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center"
                 >
-                  <Link
-                    href={href}
-                    className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </Link>
+                  {item.type === "project" ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </a>
+                  ) : (
+                    <Link
+                      href={href}
+                      className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </Link>
+                  )}
 
                   <div className="flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -117,12 +132,23 @@ export default function BoardPage() {
                         </span>
                       )}
                     </div>
-                    <Link
-                      href={href}
-                      className="block font-display text-2xl font-semibold text-[var(--color-text)] hover:text-[var(--color-primary)]"
-                    >
-                      {item.name}
-                    </Link>
+                    {item.type === "project" ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block font-display text-2xl font-semibold text-[var(--color-text)] hover:text-[var(--color-primary)]"
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      <Link
+                        href={href}
+                        className="block font-display text-2xl font-semibold text-[var(--color-text)] hover:text-[var(--color-primary)]"
+                      >
+                        {item.name}
+                      </Link>
+                    )}
                     {item.variantLabel && (
                       <p className="text-xs text-[var(--color-muted)]">
                         {item.variantLabel}

@@ -2,12 +2,13 @@
 
 import React, { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { RotateCcw, SlidersHorizontal, Tag, X } from "lucide-react";
 import {
   getProductFilterSlugs,
   type StoreProduct,
   type ThreeWayFilterConfig,
 } from "@/lib/cms";
+import { getCollectionByTagSlug } from "@/config/collections";
 import { ProductCard } from "@/components/ProductCard";
 import {
   Accordion,
@@ -42,6 +43,7 @@ export function ProductFilterGrid({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  const activeTag = (searchParams.get("tag") || "").trim();
   const selectedSpatial = useMemo(
     () => parseParamList(searchParams.get("spatial")),
     [searchParams]
@@ -54,6 +56,19 @@ export function ProductFilterGrid({
     () => parseParamList(searchParams.get("style")),
     [searchParams]
   );
+
+  // Resolve display label for active ?tag= (collection seoName -> WC tag name -> slug)
+  const activeTagLabel = useMemo(() => {
+    if (!activeTag) return "";
+    const collection = getCollectionByTagSlug(activeTag);
+    if (collection) return collection.seoName;
+    const lowered = activeTag.toLowerCase();
+    for (const p of products) {
+      const match = p.tags.find((t) => t.slug.toLowerCase() === lowered);
+      if (match) return match.name;
+    }
+    return activeTag;
+  }, [activeTag, products]);
 
   function toggleFilter(
     group: "spatial" | "fixture" | "style",
@@ -75,12 +90,23 @@ export function ProductFilterGrid({
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
 
+  function clearTagFilter() {
+    const next = new URLSearchParams(searchParams.toString());
+    next.delete("tag");
+    const qs = next.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
+
   function clearAllFilters() {
     router.replace(pathname, { scroll: false });
   }
 
   const filteredProducts = useMemo(() => {
+    const loweredTag = activeTag.toLowerCase();
     return products.filter((product) => {
+      const okTag =
+        !loweredTag ||
+        product.tags.some((t) => t.slug.toLowerCase() === loweredTag);
       const slugs = getProductFilterSlugs(product, filterConfig);
       const okSpatial =
         selectedSpatial.length === 0 ||
@@ -91,18 +117,22 @@ export function ProductFilterGrid({
       const okStyle =
         selectedStyle.length === 0 ||
         selectedStyle.some((s) => slugs.style.includes(s));
-      return okSpatial && okFixture && okStyle;
+      return okTag && okSpatial && okFixture && okStyle;
     });
   }, [
     products,
     filterConfig,
+    activeTag,
     selectedSpatial,
     selectedFixture,
     selectedStyle,
   ]);
 
   const activeCount =
-    selectedSpatial.length + selectedFixture.length + selectedStyle.length;
+    (activeTag ? 1 : 0) +
+    selectedSpatial.length +
+    selectedFixture.length +
+    selectedStyle.length;
 
   const groups: Array<{
     key: "spatial" | "fixture" | "style";
@@ -225,13 +255,28 @@ export function ProductFilterGrid({
       {/* Right Responsive Product Grid */}
       <div className="lg:col-span-9">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium text-[var(--color-muted)]">
-            Showing{" "}
-            <span className="font-semibold text-[var(--color-text)]">
-              {filteredProducts.length}
-            </span>{" "}
-            of {products.length} piece{products.length === 1 ? "" : "s"}
-          </p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="text-sm font-medium text-[var(--color-muted)]">
+              Showing{" "}
+              <span className="font-semibold text-[var(--color-text)]">
+                {filteredProducts.length}
+              </span>{" "}
+              of {products.length} piece{products.length === 1 ? "" : "s"}
+            </p>
+
+            {activeTag && (
+              <button
+                type="button"
+                onClick={clearTagFilter}
+                aria-label={`Remove tag filter ${activeTagLabel}`}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-3.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-primary-hover)]"
+              >
+                <Tag className="h-3.5 w-3.5" />
+                <span>{activeTagLabel}</span>
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
 
           {activeCount > 0 && (
             <Button
@@ -251,8 +296,8 @@ export function ProductFilterGrid({
               No fixtures match those filters
             </p>
             <p className="mt-2 text-sm text-[var(--color-muted)]">
-              Try clearing one or more filter selections to see more handcrafted
-              pieces.
+              Try clearing the active tag or one of your filter selections to
+              explore more handcrafted pieces.
             </p>
             <Button
               type="button"

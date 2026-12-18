@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Stories",
   description:
-    "Behind-the-craft stories, material journals, and lighting inspiration from Parashar Handicrafts.",
+    "Behind-the-craft stories, material journals, and lighting inspiration from Parashar Lighting.",
 };
 
 export default async function StoriesPage() {

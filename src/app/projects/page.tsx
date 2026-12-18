@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Installed architectural and hospitality lighting projects by Parashar Handicrafts.",
+    "Installed architectural and hospitality lighting projects by Parashar Lighting.",
 };
 
 const SAMPLE_PROJECT_CARDS: FocusProjectCard[] = [

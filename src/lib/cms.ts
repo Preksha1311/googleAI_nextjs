@@ -190,7 +190,7 @@ function normalizeProduct(raw: StoreProduct): StoreProduct {
     })),
     images: (raw.images || []).map((img) => ({
       ...img,
-      alt: decodeHTML(img.alt || raw.name || "Parashar Handicrafts product"),
+      alt: decodeHTML(img.alt || raw.name || "Parashar Lighting product"),
     })),
   };
 }
@@ -556,7 +556,7 @@ export interface BoardInquiryItem {
 
 export function buildBoardWhatsAppUrl(items: BoardInquiryItem[]): string {
   const lines = [
-    "Namaste Parashar Handicrafts! Here is my Inquiry Board:",
+    "Namaste Parashar Lighting! Here is my Inquiry Board:",
     "",
   ];
 
@@ -589,7 +589,7 @@ export function buildSingleProductWhatsAppUrl(params: {
 }): string {
   const productUrl = `${SITE_URL}/products/${params.slug}`;
   const lines = [
-    "Namaste Parashar Handicrafts! I'd like to inquire about this piece:",
+    "Namaste Parashar Lighting! I'd like to inquire about this piece:",
     "",
     `Product: ${params.name}`,
   ];

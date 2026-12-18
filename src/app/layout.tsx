@@ -6,11 +6,11 @@ import { BoardDrawer } from "@/components/BoardDrawer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Parashar Handicrafts — Architectural & Artisan Lighting",
-    template: "%s | Parashar Handicrafts",
+    default: "Parashar Lighting — Architectural & Bespoke Lighting",
+    template: "%s | Parashar Lighting",
   },
   description:
-    "Explore handcrafted wall lamps, table lamps, and architectural lighting collections from Parashar Handicrafts.",
+    "Explore handcrafted chandeliers, wall lamps, table lamps, and architectural lighting collections from Parashar Lighting.",
   icons: {
     icon: "/logo-mark.svg",
   },
