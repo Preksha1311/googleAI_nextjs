@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/cms";
 
 export function SiteFooter() {
@@ -19,14 +19,14 @@ export function SiteFooter() {
             </span>
           </div>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#D8CEC0]">
-            Artisan wall lamps, table lamps, and handcrafted decor crafted for
-            warm, enduring spaces.
+            Artisan wall lamps, sculptural table lamps, and architectural
+            lighting crafted for hospitality and residential spaces.
           </p>
         </div>
 
         <div>
           <h2 className="font-display text-lg font-semibold text-[#E8B968]">
-            Explore
+            Navigation
           </h2>
           <ul className="mt-3 space-y-2 text-sm text-[#D8CEC0]">
             <li>
@@ -36,15 +36,39 @@ export function SiteFooter() {
             </li>
             <li>
               <Link
-                href="/catalog"
+                href="/category"
                 className="hover:text-white hover:underline"
               >
-                Product Catalog
+                Category
               </Link>
             </li>
             <li>
-              <Link href="/blog" className="hover:text-white hover:underline">
-                Craft Journal
+              <Link
+                href="/products"
+                className="hover:text-white hover:underline"
+              >
+                Products
+              </Link>
+            </li>
+            <li>
+              <a
+                href="/projects"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-white hover:underline"
+              >
+                Projects
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </li>
+            <li>
+              <Link href="/stories" className="hover:text-white hover:underline">
+                Stories
+              </Link>
+            </li>
+            <li>
+              <Link href="/board" className="hover:text-white hover:underline">
+                Inquiry Board
               </Link>
             </li>
           </ul>
@@ -52,11 +76,11 @@ export function SiteFooter() {
 
         <div>
           <h2 className="font-display text-lg font-semibold text-[#E8B968]">
-            Order &amp; Support
+            Trade &amp; Inquiries
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#D8CEC0]">
-            Need custom sizing, bulk orders, or finish details? Chat with us
-            directly on WhatsApp Business.
+            Custom finishes, architectural specifications, or bulk project
+            orders? Message us directly on WhatsApp Business.
           </p>
           <a
             href={whatsappHref}

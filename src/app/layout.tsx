@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { CartDrawer } from "@/components/CartDrawer";
+import { BoardDrawer } from "@/components/BoardDrawer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Parashar Handicrafts — Handcrafted Lighting & Artisan Decor",
+    default: "Parashar Handicrafts — Architectural & Artisan Lighting",
     template: "%s | Parashar Handicrafts",
   },
   description:
-    "Explore handcrafted wall lamps, table lamps, and timeless decor pieces from Parashar Handicrafts.",
+    "Explore handcrafted wall lamps, table lamps, and architectural lighting collections from Parashar Handicrafts.",
   icons: {
     icon: "/logo-mark.svg",
   },
@@ -27,7 +27,7 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
-        <CartDrawer />
+        <BoardDrawer />
       </body>
     </html>
   );
