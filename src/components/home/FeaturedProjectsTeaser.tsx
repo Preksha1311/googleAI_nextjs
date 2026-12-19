@@ -22,7 +22,7 @@ const DEFAULT_TEASERS: ProjectTeaserItem[] = [
     description:
       "Hand-patinated wall lamps framing sandstone corridors and evening courtyards.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
   },
   {
     id: "teaser-2",
@@ -31,7 +31,7 @@ const DEFAULT_TEASERS: ProjectTeaserItem[] = [
     description:
       "Sculptural table lamps crafted for warm bedside and lounge illumination.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-06-18-26-36.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-06-18-26-36.jpg",
   },
   {
     id: "teaser-3",
@@ -40,7 +40,7 @@ const DEFAULT_TEASERS: ProjectTeaserItem[] = [
     description:
       "Layered artisan wall fixtures paired with warm evening glow along hand-finished plaster arches.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
   },
 ];
 

@@ -24,7 +24,7 @@ export const COLLECTIONS: CollectionConfig[] = [
     metaDescription:
       "Explore handcrafted chandeliers, pendant lights, and statement hanging fixtures by Parashar Lighting for luxury hospitality and residential interiors.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
     // Live WooCommerce tag slug (verified in /wc/store/v1/products/tags)
     tagSlug: "chandelier",
   },
@@ -36,7 +36,7 @@ export const COLLECTIONS: CollectionConfig[] = [
     metaDescription:
       "Discover artisanal table lamps, bedside lighting, and wall lamps crafted by Parashar Lighting in brass, glass, and hand-patinated finishes.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-06-18-26-36.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-06-18-26-36.jpg",
     // Live WooCommerce tag slug (verified; 'table' and 'wall-lamp' also exist)
     tagSlug: "lamp",
   },
@@ -48,7 +48,7 @@ export const COLLECTIONS: CollectionConfig[] = [
     metaDescription:
       "Browse custom exterior lighting, courtyard lanterns, and bespoke metal furniture designed by Parashar Lighting for hotels, palaces, and residences.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
     // PLACEHOLDER tagSlug — create this tag in WooCommerce or swap to your preferred tag slug
     tagSlug: "outdoor-custom-furniture",
   },
@@ -65,7 +65,7 @@ export const COLLECTIONS: CollectionConfig[] = [
    *   metaTitle: "Wall Sconces & Picture Lights — Parashar Lighting",
    *   metaDescription:
    *     "Explore handcrafted wall sconces and picture lights from Parashar Lighting.",
-   *   image: "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/...",
+   *   image: "https://parasharlighting.com/cms/wp-content/uploads/...",
    *   tagSlug: "wall-lamp",
    * },
    */

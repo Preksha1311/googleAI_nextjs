@@ -26,7 +26,7 @@ const SAMPLE_PROJECT_ITEMS: MasonryBentoItem[] = [
     description:
       "Bespoke verdigris and hand-patinated wall sconces illuminating carved sandstone verandas.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
     alt: "Handcrafted green wall lamp installed in courtyard residence",
   },
   {
@@ -36,7 +36,7 @@ const SAMPLE_PROJECT_ITEMS: MasonryBentoItem[] = [
     description:
       "Sculptural bedside and console table lamps designed for warm ambient evening light.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-06-18-26-36.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-06-18-26-36.jpg",
     alt: "Handcrafted sculptural table lamp in heritage reading lounge",
   },
   {
@@ -46,7 +46,7 @@ const SAMPLE_PROJECT_ITEMS: MasonryBentoItem[] = [
     description:
       "Layered artisan wall fixtures paired with warm architectural grazing along plaster arches.",
     image:
-      "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
+      "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg",
     alt: "Artisan wall light accenting foyer plaster wall",
   },
 ];

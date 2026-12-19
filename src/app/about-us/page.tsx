@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const FALLBACK_ATELIER_IMAGE =
-  "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg";
+  "https://parasharlighting.com/cms/wp-content/uploads/2026/12/PHOTO-2026-10-22-07-21-14.jpg";
 
 export default async function AboutUsPage() {
   let focalImage: string = ABOUT_CONFIG.focalImage;

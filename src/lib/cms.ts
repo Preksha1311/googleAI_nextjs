@@ -6,7 +6,7 @@ export const SITE_URL =
 
 export const CMS_URL =
   process.env.NEXT_PUBLIC_CMS_URL?.replace(/\/+$/, "") ||
-  "https://marvelous-darkorchid-hippopotamus-97.hostingersite.com/cms";
+  "https://parasharlighting.com/cms";
 
 export const STORE_API_URL = `${CMS_URL}/wp-json/wc/store/v1`;
 export const WC_V3_API_URL = `${CMS_URL}/wp-json/wc/v3`;

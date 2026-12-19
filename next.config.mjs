@@ -13,18 +13,29 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "marvelous-darkorchid-hippopotamus-97.hostingersite.com",
+        hostname: "parasharlighting.com",
         pathname: "/cms/**",
       },
       {
         protocol: "https",
-        hostname: "parasharlighting.com",
+        hostname: "www.parasharlighting.com",
         pathname: "/cms/**",
       },
     ],
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.parasharlighting.com",
+          },
+        ],
+        destination: "https://parasharlighting.com/:path*",
+        permanent: true,
+      },
       {
         source: "/shop",
         destination: "/products",
