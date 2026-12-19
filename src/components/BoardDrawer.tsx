@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useBoardStore } from "@/store/board";
 import { buildBoardWhatsAppUrl, formatOptionalPrice } from "@/lib/cms";
+import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -174,6 +175,12 @@ export function BoardDrawer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("whatsapp_inquiry_click", {
+                    source: "inquiry_board",
+                    item_count: totalCount,
+                  })
+                }
               >
                 <MessageCircle className="h-5 w-5" />
                 Inquire Board on WhatsApp

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { CONTACT_CONFIG } from "@/config/contact";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 import { useBoardStore } from "@/store/board";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -264,14 +265,32 @@ export function InquiryComposer() {
       {/* 3 Zero-Backend Actions */}
       <div className="mt-6 flex flex-wrap gap-3">
         <Button asChild variant="whatsapp" size="lg">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("whatsapp_inquiry_click", {
+                source: "contact_page",
+                inquiry_type: selectedType,
+              })
+            }
+          >
             <MessageCircle className="h-4 w-4" />
             Send on WhatsApp Business
           </a>
         </Button>
 
         <Button asChild variant="default" size="lg">
-          <a href={mailHref}>
+          <a
+            href={mailHref}
+            onClick={() =>
+              trackEvent("email_inquiry_click", {
+                source: "contact_page",
+                inquiry_type: selectedType,
+              })
+            }
+          >
             <Mail className="h-4 w-4" />
             Open in Email
           </a>

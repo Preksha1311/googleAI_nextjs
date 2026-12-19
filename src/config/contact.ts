@@ -16,7 +16,7 @@ export const CONTACT_CONFIG = {
   showroomName: "Parashar Lighting Showroom",
   address: "SD – 78, Shiv Colony, Shanti Nagar, Jaipur, Rajasthan, India",
   googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=SD-78%2C+Shiv+Colony%2C+Shanti+Nagar%2C+Jaipur%2C+Rajasthan%2C+India",
+    "https://www.google.com/maps/search/?api=1&query=Parashar+Lighting+SD+78+Shiv+Colony+Shanti+Nagar+Jaipur",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=SD-78%2C+Shiv+Colony%2C+Shanti+Nagar%2C+Jaipur%2C+Rajasthan%2C+India",
 

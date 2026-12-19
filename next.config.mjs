@@ -23,6 +23,35 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/shop",
+        destination: "/products",
+        permanent: true,
+      },
+      {
+        source: "/product/:slug",
+        destination: "/products/:slug",
+        permanent: true,
+      },
+      {
+        source: "/product-category/:slug",
+        destination: "/products?category=:slug",
+        permanent: true,
+      },
+      {
+        source: "/product-tag/:slug",
+        destination: "/products?tag=:slug",
+        permanent: true,
+      },
+      {
+        source: "/category",
+        destination: "/products",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

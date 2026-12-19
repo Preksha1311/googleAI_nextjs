@@ -16,6 +16,7 @@ import {
   type StoreProduct,
 } from "@/lib/cms";
 import { sanitizeCmsHtml } from "@/lib/sanitize";
+import { trackEvent } from "@/lib/analytics";
 import { useBoardStore } from "@/store/board";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -150,6 +151,12 @@ export function ProductDetailClient({
       },
       { quantity, openDrawer: true }
     );
+    trackEvent("add_to_inquiry_board", {
+      product_id: product.id,
+      product_name: product.name,
+      product_slug: product.slug,
+      quantity,
+    });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 2000);
   }
@@ -319,6 +326,13 @@ export function ProductDetailClient({
               href={singleWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("whatsapp_inquiry_click", {
+                  source: "product_page",
+                  product_name: product.name,
+                  product_slug: product.slug,
+                })
+              }
             >
               <MessageCircle className="h-5 w-5" />
               Inquire on WhatsApp
